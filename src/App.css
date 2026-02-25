@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@400;500&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #f9f6f1;
+  color: #1a1a1a;
+  min-height: 100vh;
+}
+
+.page {
+  min-height: 100vh;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 0 24px 60px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 0 48px;
+}
+
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 300;
+  color: #1a1a1a;
+}
+
+.btn-ghost {
+  font-size: 14px;
+  color: #888;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+}
+.btn-ghost:hover { color: #1a1a1a; }
+
+.badge {
+  background: #1a1a1a;
+  color: #f9f6f1;
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 100px;
+}
+
+/* main card */
+.main { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 44px 40px;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid #ebe8e2;
+}
+
+.loading {
+  display: flex; justify-content: center; align-items: center;
+  height: 100%;
+}
+
+.dots { display: flex; gap: 6px; }
+.dots span {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #ccc;
+  animation: bounce 1.2s ease-in-out infinite;
+}
+.dots span:nth-child(2) { animation-delay: 0.2s; }
+.dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce {
+  0%,80%,100% { transform: scale(0.8); opacity: 0.5; }
+  40% { transform: scale(1.1); opacity: 1; }
+}
+
+.qt {
+  font-family: 'Fraunces', serif;
+  font-size: 48px; line-height: 1;
+  color: #e0d8ce;
+  margin-bottom: 12px;
+}
+
+.quote-text {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(18px, 3vw, 22px);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.7;
+  color: #1a1a1a;
+  margin-bottom: 24px;
+}
+
+.author {
+  font-size: 13px;
+  color: #999;
+  letter-spacing: 0.5px;
+}
+
+/* row */
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-main {
+  flex: 1;
+  padding: 14px 24px;
+  background: #1a1a1a;
+  color: #f9f6f1;
+  border: none;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.btn-main:hover:not(:disabled) { opacity: 0.85; transform: translateY(-1px); }
+.btn-main:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-like {
+  width: 50px; height: 50px;
+  border-radius: 10px;
+  border: 1px solid #ebe8e2;
+  background: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #ccc;
+  flex-shrink: 0;
+}
+.btn-like:hover:not(:disabled) { border-color: #f4a1c0; color: #e879a0; }
+.btn-like.on { background: #fff0f5; border-color: #f4a1c0; color: #e879a0; }
+.btn-like.pop { animation: pop 0.4s ease; }
+@keyframes pop {
+  0%  { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  70% { transform: scale(0.92); }
+  100%{ transform: scale(1); }
+}
+
+/* liked section */
+.liked-section {
+  margin-top: 40px;
+  border-top: 1px solid #ebe8e2;
+  padding-top: 32px;
+}
+
+.liked-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.liked-header h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: 20px;
+}
+
+.empty {
+  color: #aaa;
+  font-size: 14px;
+  padding: 20px 0;
+}
+
+.liked-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+
+.liked-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid #ebe8e2;
+  border-radius: 12px;
+}
+
+.li-text {
+  font-family: 'Fraunces', serif;
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+}
+
+.li-author { font-size: 12px; color: #aaa; }
+
+.btn-remove {
+  background: none; border: none;
+  color: #ccc; cursor: pointer; font-size: 14px;
+  flex-shrink: 0; padding: 2px 4px;
+  transition: color 0.2s;
+}
+.btn-remove:hover { color: #999; }
+
+/* footer */
+.footer {
+  text-align: center;
+  font-size: 11px;
+  color: #ccc;
+  padding-top: 40px;
+  letter-spacing: 1px;
+}
